@@ -64,7 +64,7 @@ public class PlasmidDynamics2 extends ProcessManager {
                 }
                 if (!vector.isAspect(AspectRef.derepressionTime ))
                 {
-                    Log.out(Log.Tier.EXPRESSIVE, this.getClass().getSimpleName() + " not derepressed " +
+                    Log.out(Log.Tier.NORMAL, this.getClass().getSimpleName() + " not derepressed " +
                                 AspectRef.derepressionTime + ", Setting to 0.0");
                     vector.set(AspectRef.derepressionTime, 0.0);
                 }
@@ -82,7 +82,8 @@ public class PlasmidDynamics2 extends ProcessManager {
                     growthScale = donor.getDouble(AspectRef.growthTone);
                     Log.out(Log.Tier.EXPRESSIVE, "growthTone not defined, set growthScale to: " + growthScale);
                 } 
-                else {
+                if (donor.getBoolean(AspectRef.growthScaling)) 
+                {
                     if (!vector.isAspect(AspectRef.lowCutoff)) {
                         vector.set(AspectRef.lowCutoff, 0.0);
                     }
@@ -109,6 +110,11 @@ public class PlasmidDynamics2 extends ProcessManager {
                 
                     growthScale = (donor.getDouble(AspectRef.growthTone) - lowCutoff) / (highCutoff - lowCutoff);
                     growthScale = Math.max(0.0, Math.min(1.0, growthScale));   // clamp to [0, 1]
+                }
+                if (!donor.getBoolean(AspectRef.growthScaling))
+                { 
+                    growthScale = 1.0;
+                    Log.out(Log.Tier.NORMAL, "Growthscaling inactive, value set to: " + growthScale);
                 }
 
 
@@ -141,23 +147,23 @@ public class PlasmidDynamics2 extends ProcessManager {
                             double partDerepressedScanSpeed = vector.getDouble(AspectRef.derepressedScanSpeed) * derepressionTimeFactor +  vector.getDouble(AspectRef.scanSpeed) * (1 - derepressionTimeFactor);
                             effectiveScanSpeed = partDerepressedScanSpeed * growthScale;
                             
-                            Log.out(Log.Tier.EXPRESSIVE, "Case I: Plasmid (ID:" + vector.identity() + ") is derepressed, but will become repressed before the end of the current timestep");
-                            Log.out(Log.Tier.EXPRESSIVE, "Plasmid (ID:" + vector.identity() + ") is derepressed untill " + vector.getDouble(AspectRef.derepressionTime));
+                            Log.out(Log.Tier.NORMAL, "Case I: Plasmid (ID:" + vector.identity() + ") is derepressed, but will become repressed before the end of the current timestep");
+                            Log.out(Log.Tier.NORMAL, "Plasmid (ID:" + vector.identity() + ") is derepressed untill " + vector.getDouble(AspectRef.derepressionTime));
                         } 
                     // Case II: Plasmid is derepressed for the entire duration of the current timestep
                         else {
                             effectiveScanSpeed = vector.getDouble(AspectRef.derepressedScanSpeed) * growthScale;
                             
-                            Log.out(Log.Tier.EXPRESSIVE, "Case II: Plasmid (ID:" + vector.identity() + ") is derepressed for the entire duration of the current timestep");
-                            Log.out(Log.Tier.EXPRESSIVE, "Plasmid (ID:" + vector.identity() + ") is derepressed untill " + vector.getDouble(AspectRef.derepressionTime));
+                            Log.out(Log.Tier.NORMAL, "Case II: Plasmid (ID:" + vector.identity() + ") is derepressed for the entire duration of the current timestep");
+                            Log.out(Log.Tier.NORMAL, "Plasmid (ID:" + vector.identity() + ") is derepressed untill " + vector.getDouble(AspectRef.derepressionTime));
                         }
                     } 
                     // Case III: Plasmid is repressed, regular scan speed is applied
                     else {
                         effectiveScanSpeed = vector.getDouble(AspectRef.scanSpeed) * growthScale;
                         
-                        Log.out(Log.Tier.EXPRESSIVE, "Case III: Plasmid (ID:" + vector.identity() + ") is repressed, regular scan speed is applied");
-                        Log.out(Log.Tier.EXPRESSIVE, "Plasmid (ID:" + vector.identity() + ") was derepressed untill " + vector.getDouble(AspectRef.derepressionTime));
+                        Log.out(Log.Tier.NORMAL, "Case III: Plasmid (ID:" + vector.identity() + ") is repressed, regular scan speed is applied");
+                        Log.out(Log.Tier.NORMAL, "Plasmid (ID:" + vector.identity() + ") was derepressed untill " + vector.getDouble(AspectRef.derepressionTime));
                     }
                     // Set the number of transfer attempts (testTally) by multiplying the effective scan speed (number of tries per unit of time) with the timestep duration (unit of time)
                     double testTally = effectiveScanSpeed * this.getTimeStepSize();
