@@ -756,7 +756,12 @@ public class AspectRef
 
     public static final String divisionMassType = "divisionMassType";
 
-    /**
+	/**
+	 * Spawn probability per process step, used by AgentIntroduction
+	 */
+	public static final String spawnProbability = "spawnProb";
+   
+	/**
      * incGroups an agent cannot receive
      */
     public static final String hostIncompatibilities = "hostIncompatibilities";
