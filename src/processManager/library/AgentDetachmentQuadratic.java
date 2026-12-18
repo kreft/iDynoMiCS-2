@@ -126,9 +126,9 @@ public class AgentDetachmentQuadratic extends ProcessDeparture
 		double thickness = this._raster.voxelCenter( vox )[ HEIGHT_DIM ];
 		/* Local erosion speed as in iDynoMiCS 1 (DS_Quadratic). */
 		double erosionSpeed = this._kDet * thickness * thickness;
-		/* Exposure to the bulk, as in AgentDetachment. */
-		double exposure = this._regionDepth / bulkDistance;
+		/* Exposure to the bulk, as in AgentDetachment (exposure term omitted). */
+		//double exposure = this._regionDepth / bulkDistance;
 		/* Convert the speed to a per-agent rate via the voxel length. */
-		return ( erosionSpeed / this._rasterScale ) * exposure;
+		return ( erosionSpeed / this._rasterScale ); // *exposure is omitted
 	}
 }
