@@ -140,6 +140,7 @@ public class QuadraticAgentDetachment extends ProcessDeparture
 						handledAgents.add( a );
 						if( ExtraMath.getUniRandDbl() > e )
 						{
+                            Log.out(Log.Tier.EXPRESSIVE, "detachment");
 							departingAgents.add(a);
 						}
 					}

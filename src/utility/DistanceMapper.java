@@ -266,13 +266,14 @@ public class DistanceMapper
             else if (hasEmptyNeighbor(coord, occupiedIndices, includeDiagonalsForEdge))
             {
                 state = 1;
+                agentBoundaryMap.put(key, state);
             }
             else
             {
                 state = 2;
+                agentBoundaryMap.put(key, state);
             }
 
-            agentBoundaryMap.put(key, state);
         }
 
         return new RegionMaps(regionMap, agentBoundaryMap);
