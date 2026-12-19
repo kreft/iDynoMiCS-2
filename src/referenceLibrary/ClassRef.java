@@ -466,7 +466,10 @@ public class ClassRef
 	 */
 	public final static String agentDetachment =
 			processManager.library.AgentDetachment.class.getName();
-	
+
+
+    public final static String quadraticAgentDetachment =
+            processManager.library.QuadraticAgentDetachment.class.getName();
 	/**
 	 * Agent detachment process manager
 	 */

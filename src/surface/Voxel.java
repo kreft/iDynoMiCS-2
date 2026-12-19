@@ -44,6 +44,36 @@ public class Voxel extends Surface implements HasBoundingBox {
 					pointImport(xmlElem, this, 2);
 		}
 	}
+
+    /**
+     * Checks whether the given physical location lies within this voxel.
+     *
+     * @param location coordinates to test
+     * @param inclusiveUpper if {@code true}, uses closed bounds {@code [lower, higher]};
+     *                       if {@code false}, uses half-open {@code [lower, higher)}
+     */
+    public boolean contains(double[] location, boolean inclusiveUpper)
+    {
+        if (location == null || _points[0] == null || _points[1] == null)
+            return false;
+
+        double[] lower = getLower();
+        double[] higher = getHigher();
+        if (lower == null || higher == null
+                || location.length != lower.length
+                || higher.length != lower.length)
+            return false;
+
+        for (int i = 0; i < location.length; i++)
+        {
+            double v = location[i];
+            if (!Double.isFinite(v) || v < lower[i])
+                return false;
+            if (inclusiveUpper ? (v > higher[i]) : (v >= higher[i]))
+                return false;
+        }
+        return true;
+    }
 	
 	public Module appendToModule(Module modelNode) 
 	{
